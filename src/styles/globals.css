@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── WRHS Design Tokens ─────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --wrhs-bg:        #07090c;
+  --wrhs-surface:   #0d1117;
+  --wrhs-surface2:  #131920;
+  --wrhs-surface3:  #1a2330;
+
+  /* Borders */
+  --wrhs-border:    #1e2d3d;
+  --wrhs-border2:   #253444;
+
+  /* Brand colors */
+  --wrhs-accent:    #00e5c0;
+  --wrhs-blue:      #3d9eff;
+  --wrhs-gold:      #f5c842;
+  --wrhs-red:       #ff4d6a;
+  --wrhs-orange:    #ff7b3d;
+  --wrhs-purple:    #a78bfa;
+
+  /* Text */
+  --wrhs-text:      #dde5ef;
+  --wrhs-text2:     #8fa3b8;
+  --wrhs-muted:     #4a5f72;
+
+  /* Semantic — always use these for financial data */
+  --wrhs-gain:      #00e5c0;
+  --wrhs-loss:      #ff4d6a;
+
+  /* Dim variants for backgrounds */
+  --wrhs-accent-dim:    rgba(0, 229, 192, 0.08);
+  --wrhs-accent-border: rgba(0, 229, 192, 0.18);
+  --wrhs-blue-dim:      rgba(61, 158, 255, 0.08);
+  --wrhs-gold-dim:      rgba(245, 200, 66, 0.08);
+  --wrhs-red-dim:       rgba(255, 77, 106, 0.08);
+
+  /* Motion */
+  --wrhs-ease:       cubic-bezier(0.16, 1, 0.3, 1);
+  --wrhs-fast:       120ms;
+  --wrhs-default:    200ms;
+  --wrhs-slow:       350ms;
+
+  /* Layout */
+  --wrhs-sidebar-w:  240px;
+  --wrhs-content-max: 1280px;
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--wrhs-bg);
+  color: var(--wrhs-text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--wrhs-surface); }
+::-webkit-scrollbar-thumb { background: var(--wrhs-border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--wrhs-muted); }
+
+/* ─── Focus ──────────────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--wrhs-accent);
+  outline-offset: 2px;
+}
+
+/* ─── Selection ──────────────────────────────────────────────── */
+::selection {
+  background: var(--wrhs-accent-dim);
+  color: var(--wrhs-accent);
+}
+
+/* ─── Typography utilities ───────────────────────────────────── */
+.font-display { font-family: 'Bebas Neue', sans-serif; }
+.font-mono    { font-family: 'DM Mono', monospace; }
+
+/* ─── Animation utilities ────────────────────────────────────── */
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp var(--wrhs-slow) var(--wrhs-ease) forwards;
+}
+
+.animate-fade-up-delay-1 { animation-delay: 80ms; }
+.animate-fade-up-delay-2 { animation-delay: 160ms; }
+.animate-fade-up-delay-3 { animation-delay: 240ms; }
+.animate-fade-up-delay-4 { animation-delay: 320ms; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* ─── Respect reduced motion ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Skeleton loader ────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--wrhs-surface2) 25%,
+    var(--wrhs-surface3) 50%,
+    var(--wrhs-surface2) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── Card aspect ratio ──────────────────────────────────────── */
+.card-aspect { aspect-ratio: 2.5 / 3.5; }
+
+/* ─── Number flash on update ─────────────────────────────────── */
+.value-flash-gain {
+  animation: flashGain 0.4s var(--wrhs-ease);
+}
+.value-flash-loss {
+  animation: flashLoss 0.4s var(--wrhs-ease);
+}
+
+@keyframes flashGain {
+  0%, 100% { color: inherit; }
+  50%       { color: var(--wrhs-gain); }
+}
+@keyframes flashLoss {
+  0%, 100% { color: inherit; }
+  50%       { color: var(--wrhs-loss); }
+}
